@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M8). Loads the named queries in queries.sql and runs them; `npm run queries` prints them all.
+// Loads the named queries in queries.sql and runs them; `npm run queries` prints them all.
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";

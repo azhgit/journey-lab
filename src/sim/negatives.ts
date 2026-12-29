@@ -1,4 +1,4 @@
-// CLAUDE-OWNED. Known-bad cases for judge calibration (docs/judge-calibration.md): each takes a real stored call
+// Known-bad cases for judge calibration (docs/judge-calibration.md): each takes a real stored call
 // that the judge passed and a human labeled PASS, and breaks one thing. The judge must FAIL every one, and still
 // PASS the unedited call (the control), or the agreement on all-PASS samples says nothing about catching bad ones.
 //   npm run judge:negatives [-- --dry-run]

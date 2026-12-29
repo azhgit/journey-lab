@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). The viewer's HTTP API: read-only history from SQLite, plus live calls. Local only.
+// The viewer's HTTP API: read-only history from SQLite, plus live calls. Local only.
 import { Hono, type Context } from "hono";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
 import { z } from "zod";

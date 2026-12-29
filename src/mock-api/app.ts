@@ -113,7 +113,7 @@ export function createApp(opts: AppOptions) {
     return c.json(rows.map(({ id, bankName, last4 }) => ({ id, bankName, last4 })));
   });
 
-  // The backend, not the agent, decides which amounts are payable. SPEC §4.
+  // The backend, not the agent, decides which amounts are payable.
   app.get("/v1/loans/:id/payment-options", (c) => {
     const loan = store.loans.get(c.req.param("id"));
     if (!loan) return fail(c, 404, "not_found", "loan not found");

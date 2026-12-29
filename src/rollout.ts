@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M9). Staged rollout, SPEC §12. Each call gets a fixed bucket 0–99 from a hash of its id; buckets
+// Staged rollout. Each call gets a fixed bucket 0–99 from a hash of its id; buckets
 // below CANDIDATE_PERCENT get the candidate journey. Same call id → same version (deterministic), and raising the
 // percent only moves calls onto the candidate, never off it (monotonic), so a ramp never flips a caller back.
 import { createHash } from "node:crypto";

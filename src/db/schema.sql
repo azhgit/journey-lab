@@ -1,4 +1,4 @@
--- CLAUDE-OWNED (M7). SPEC §10, plus journey_versions (Q13) and gate tables (M7).
+-- Calls, judgments, journey_versions, and gate tables.
 CREATE TABLE IF NOT EXISTS calls (
   id TEXT PRIMARY KEY,
   journey_id TEXT NOT NULL,

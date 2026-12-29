@@ -1,4 +1,4 @@
-// HUMAN-OWNED (M4 tools), written by Claude at Andrew's request. Tests: src/tools/identity.test.ts. SPEC §5, §8.2, §8.4.
+// Tests: src/tools/identity.test.ts.
 // Step-up (Tier 2): a one-time code texted to the phone on file for a loan. The limits come from
 // step() in src/journey/stepup.ts: ask the state machine first, then call the backend.
 import { z } from "zod";

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Writes a labeling sheet for judge calibration (SPEC §9, docs/judge-calibration.md):
+// Writes a labeling sheet for judge calibration (docs/judge-calibration.md):
 // a sample of stored judgments, each with its transcript, tool calls and the judge's verdict.
 //   npm run judge:sample -- --n 12 [--kind transfer_quality]
 // Failed verdicts are always included (they are rarer and matter most), then passed ones at random.

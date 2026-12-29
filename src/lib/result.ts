@@ -1,18 +1,12 @@
-// HUMAN-OWNED (M1). SPEC §8.1. Tests: src/lib/result.test.ts
-
-// TODO(M1): replace `unknown` with a discriminated union on `ok`:
-//   success → { ok: true; data: T }
-//   failure → { ok: false; error: E }
+// Errors are values: callers must check `result.ok` and handle the `error` variant. The `error` variant is not thrown, so it can be used in contexts where exceptions are not allowed (e.g., top-level await, async iterators, etc.).
 export type Result<T, E> = 
-  | {ok: true; data: T } 
-  | {ok: false; error: E };  
+  | { ok: true; data: T } 
+  | { ok: false; error: E };  
 
-// TODO(M1): build the success variant.
 export function ok<T>(data: T): Result<T, never> {
   return { ok: true, data };
 }
 
-// TODO(M1): build the failure variant.
 export function err<E>(error: E): Result<never, E> {
   return  { ok: false, error };
 }

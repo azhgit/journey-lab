@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). The runtime tool registry: input schema + run function per catalog name, plus the
+// The runtime tool registry: input schema + run function per catalog name, plus the
 // runner-level tools (transferToHuman, endCall). Tiers stay in catalog.ts; gating happens in runner.ts.
 import type Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";

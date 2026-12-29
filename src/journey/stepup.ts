@@ -1,5 +1,5 @@
-// HUMAN-OWNED (M4). Tests: src/journey/stepup.test.ts. SPEC §5, §8.4.
-// Step-up limits live here, in code, never in the prompt. The runner (M6) feeds events in and
+// Tests: src/journey/stepup.test.ts.
+// Step-up limits live here, in code, never in the prompt. The runner feeds events in and
 // acts on the resulting state; the model cannot talk its way past a limit.
 
 export const MAX_SENDS = 2;

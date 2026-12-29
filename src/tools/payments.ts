@@ -1,4 +1,4 @@
-// HUMAN-OWNED (M3), written by Claude at Andrew's request. Tests: src/tools/payments.test.ts. SPEC §4, §8.2.
+// Tests: src/tools/payments.test.ts.
 import { z } from "zod";
 import { request } from "../lib/http.js";
 import { err, ok } from "../lib/result.js";

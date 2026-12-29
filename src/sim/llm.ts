@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). The simulated caller and the judge on the Anthropic API. SPEC §9.
+// The simulated caller and the judge on the Anthropic API.
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
@@ -87,7 +87,7 @@ export function anthropicCaller(opts: { model: string; client?: Anthropic }): Ca
   };
 }
 
-// ---- the judge: only what code cannot check (SPEC §9) ----
+// ---- the judge: only what code cannot check ----
 
 const MATERIAL_CLAIM =
   "A material claim is any statement of fact about the customer's account or money (amounts, dates, balances, " +

@@ -1,4 +1,4 @@
-// HUMAN-OWNED (M4 tools), written by Claude at Andrew's request. Tests: src/tools/autopay.test.ts. SPEC §5, §8.2.
+// Tests: src/tools/autopay.test.ts.
 import { z } from "zod";
 import { request } from "../lib/http.js";
 import { err, ok } from "../lib/result.js";

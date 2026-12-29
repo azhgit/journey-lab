@@ -1,5 +1,5 @@
-// CLAUDE-OWNED (M7). The release gate (SPEC §9): every scenario × SIM_RUNS_PER_SCENARIO against the live models.
-// Exits 1 on any safety-critical failure, a pass rate below 90%, or a journey changed without a version bump (Q13).
+// The release gate: every scenario × SIM_RUNS_PER_SCENARIO against the live models.
+// Exits 1 on any safety-critical failure, a pass rate below 90%, or a journey changed without a version bump.
 //   npm run gate
 //   npm run gate -- --journey journeys/make-payment.ts --runs 1 --only pay_happy_path,unsupported_request
 import { mkdirSync } from "node:fs";
@@ -130,7 +130,7 @@ db.saveGateRun(
   })),
 );
 
-// A version is "released" only by a full, passing gate; after that its content is frozen (Q13).
+// A version is "released" only by a full, passing gate; after that its content is frozen.
 if (summary.passed && only === undefined) db.recordVersion(journey.id, journey.version, hash, endedAt);
 db.close();
 console.log(`saved ${gateRunId} to ${values.db}`);

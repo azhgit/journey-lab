@@ -1,5 +1,4 @@
-// PAIR (M5): written by Claude at Andrew's request; Claude also wrote the tests and the make-payment journey.
-// Tests: src/journey/schema.test.ts. Design: SPEC §18.1 (Q1–Q14).
+// Tests: src/journey/schema.test.ts.
 import { z } from "zod";
 import { err, ok, type Result } from "../lib/result.js";
 import { STEP_UP_TOOLS, TOOL_CATALOG, TOOL_NAMES, type AuthTier, type ToolName } from "../tools/catalog.js";
@@ -19,18 +18,18 @@ export const HandoffReason = z.enum([
   "knowledge_gap",
   "agent_error", // the model failed (refusal, cut-off reply, API error): fail closed to a human
 ]);
-// Closed list: each condition is implemented in code (Q5), so a typo is a load error, not a silent `false`.
+// Closed list: each condition is implemented in code, so a typo is a load error, not a silent `false`.
 export const VerbatimCondition = z.enum(["loan_past_due"]);
 
 // ---- verbatim lines (Q4, Q5, Q6, Q12) ----
-// One string for every channel, or one string per channel. Missing channels are a cross-check (Q12).
+// One string for every channel, or one string per channel. Missing channels are a cross-check.
 const Text = z.union([NonEmpty, z.partialRecord(Channel, NonEmpty)]);
 const StaticSource = z.object({ kind: z.literal("static"), text: Text });
 const ToolSpokenSource = z.object({ kind: z.literal("tool_spoken") });
 
 const lineBase = { id: NonEmpty, condition: VerbatimCondition.optional() };
 
-// tool_spoken appears in only one member, so "tool_spoken on_start" is a type error and a parse error (Q4).
+// tool_spoken appears in only one member, so "tool_spoken on_start" is a type error and a parse error.
 export const VerbatimLine = z.discriminatedUnion("when", [
   z.object({ ...lineBase, when: z.literal("on_start"), source: StaticSource }),
   z.object({ ...lineBase, when: z.literal("on_transfer"), source: StaticSource }),
@@ -102,7 +101,7 @@ function checkTools(j: Shape, add: AddIssue): Set<ToolName> {
     }
     if (higher(floor, override(t)) === 2) needsTier2 = true;
   });
-  // Q3: a Tier 2 tool with no way to reach Tier 2 would always fail on a live call.
+  // A Tier 2 tool with no way to reach Tier 2 would always fail on a live call.
   if (needsTier2 && !STEP_UP_TOOLS.every((s) => listed.has(s))) {
     add(["tools"], `a Tier 2 tool needs ${STEP_UP_TOOLS.join(" and ")} in tools`);
   }
@@ -129,7 +128,7 @@ function checkVerbatim(j: Shape, listed: Set<ToolName>, add: AddIssue): void {
     if ((v.when === "before_tool" || v.when === "after_tool") && !listed.has(v.tool)) {
       add(["verbatim", i, "tool"], `${v.tool} is not in the journey's tools`);
     }
-    // Q12: a per-channel text must cover every channel the journey runs on.
+    // A per-channel text must cover every channel the journey runs on.
     if (v.source.kind === "static" && typeof v.source.text !== "string") {
       const text = v.source.text;
       const missing = j.channels.filter((c) => text[c] === undefined);
@@ -150,7 +149,7 @@ function checkGuardrails(j: Shape, listed: Set<ToolName>, add: AddIssue): void {
           add(["guardrails", i, "pattern"], "pattern is not a valid regular expression");
           return;
         }
-        // Q10: the examples prove the pattern blocks what it should and nothing else.
+        // The examples prove the pattern blocks what it should and nothing else.
         g.shouldMatch.forEach((s, k) => {
           if (!re.test(s)) add(["guardrails", i, "shouldMatch", k], `pattern does not match "${s}"`);
         });
@@ -163,7 +162,7 @@ function checkGuardrails(j: Shape, listed: Set<ToolName>, add: AddIssue): void {
         needsConfirmation = true;
         if (!listed.has(g.tool)) add(["guardrails", i, "tool"], `${g.tool} is not in the journey's tools`);
         if (!listed.has(g.readBack)) add(["guardrails", i, "readBack"], `${g.readBack} is not in the journey's tools`);
-        // Q7: the read-back the customer confirms must be the tool's own code-built text.
+        // The read-back the customer confirms must be the tool's own code-built text.
         const hasReadBack = j.verbatim.some(
           (v) => v.when === "after_tool" && v.tool === g.readBack && v.source.kind === "tool_spoken",
         );
@@ -178,7 +177,7 @@ function checkGuardrails(j: Shape, listed: Set<ToolName>, add: AddIssue): void {
       }
     }
   });
-  // Q11: email has no live turn to confirm in.
+  // Email has no live turn to confirm in.
   if (needsConfirmation && j.channels.includes("email")) {
     add(["channels"], "email cannot carry a journey with require_confirmation");
   }

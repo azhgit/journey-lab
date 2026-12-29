@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). Q14: the system prompt is composed by code, in a fixed order:
+// The system prompt is composed by code, in a fixed order:
 // shared safety rules (code) → journey instructions (data) → step outline (data) → channel format (code).
 // A journey author can add instructions but cannot remove or reorder the shared rules.
 import type { z } from "zod";
@@ -39,14 +39,14 @@ function section(title: string, lines: string[]): string {
 }
 
 // What code knows about the caller when the call starts. The model cannot see the session, so without
-// this it cannot tell whether step-up is needed (SPEC §5: never step up when Tier 1 already holds).
+// this it cannot tell whether step-up is needed (never step up when Tier 1 already holds).
 export function identityLine(verifiedByCallerId: boolean): string {
   return verifiedByCallerId
     ? "The system has verified this caller's phone number (Tier 1). Do not send a text code for loan details or payments, unless a tool says the loan is not on this phone (not_owner): then offer to verify with a text code to the phone on file."
     : "The caller is not verified (Tier 0). For anything about a specific loan, ask for the loan id, then call sendStepUpCode and checkStepUpCode. General questions need no verification.";
 }
 
-// `today` and the identity line come from the session (SPEC §8.3), never from the model. They go last so
+// `today` and the identity line come from the session, never from the model. They go last so
 // everything before them is identical across calls on the same journey and channel.
 export function composeSystemPrompt(journey: Journey, channel: ChannelName, today: string, identity: string): string {
   const steps = journey.steps.map((s, i) => `${i + 1}. ${s.id}: ${s.description} (tools: ${s.tools.join(", ")})`);

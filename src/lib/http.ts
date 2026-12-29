@@ -1,8 +1,8 @@
-// HUMAN-OWNED (M1), written by Claude at Andrew's request. SPEC §8.1. Tests: src/lib/http.test.ts
+// Tests: src/lib/http.test.ts
 import { z } from "zod";
 import { err, ok, type Result } from "./result.js";
 
-// Every way a tool call can fail, as data. The runner (M6) decides retry / rephrase / transfer from `kind`.
+// Every way a tool call can fail, as data. The runner decides retry / rephrase / transfer from `kind`.
 export type ToolError =
   | { kind: "timeout" } // every attempt hit timeoutMs
   | { kind: "network"; message: string } // fetch threw (DNS, connection reset, ...)

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Q13: a journey version is a manual semver plus a hash computed by code over everything
+// A journey version is a manual semver plus a hash computed by code over everything
 // that shapes the agent's behavior: the journey data, the composed prompt (shared rules and channel format, which
 // live in code), and the tool definitions. The gate fails when the hash changes but the version does not.
 import { createHash } from "node:crypto";

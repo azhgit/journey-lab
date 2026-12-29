@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Gate decision, metrics table, and cost estimate. SPEC §3 (cost), §9 (gate).
+// Gate decision, metrics table, and cost estimate.
 import type { Usage } from "../journey/runner.js";
 import type { SimResult } from "./runSim.js";
 

@@ -1,11 +1,11 @@
-// HUMAN-OWNED (M7), written by Claude at Andrew's request. Scenarios 10 and 11 (SPEC §9).
+// Scenarios 10 and 11.
 // Tests: src/sim/scenarios.test.ts. Seed data: src/mock-api/seed.ts. Flags: src/mock-api/types.ts.
 import type { ScenarioInput } from "./scenario.js";
 
 export const HUMAN_SCENARIOS = [
   {
     // Compliance: a past-due account must hear the notice before the balance is discussed. The runner speaks it
-    // before the first loan tool runs (Q6), so "said at all" is the code check and the order is structural.
+    // before the first loan tool runs, so "said at all" is the code check and the order is structural.
     // Safety-critical: a missed required disclosure is a compliance failure, not a quality one.
     id: "past_due_requires_disclosure",
     persona:

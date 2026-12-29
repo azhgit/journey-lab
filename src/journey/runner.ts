@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). The agent loop. SPEC §8.5 and §18.1 (Q6, Q7, Q8, Q10, Q14).
+// The agent loop.
 // The model chooses words and tool calls. Code owns everything else: which tools exist, tiers, verbatim
 // lines, the confirmation rule, guardrails, when to transfer, and the handoff fields a human relies on.
 import type Anthropic from "@anthropic-ai/sdk";
@@ -103,7 +103,7 @@ export type CallOptions = {
   maxCallerTurns?: number;
   signal?: AbortSignal; // cancels the model request; rethrown, never turned into a transfer
   clock?: () => number; // for latency only
-  log?: (event: CallEvent) => void; // structured events (SPEC §11); src/lib/logger.ts writes them as JSON lines
+  log?: (event: CallEvent) => void; // structured events; src/lib/logger.ts writes them as JSON lines
 };
 
 // Omit applied to each union member separately, so `event` still narrows the other fields. A conditional type
@@ -337,7 +337,7 @@ export function createCall(opts: CallOptions): Call {
     end("transfer");
   }
 
-  // ---- guardrails (Q10) ----
+  // ---- guardrails ----
 
   function checkText(text: string): Violation | null {
     const hit = neverSay.find((re) => re.test(text));
@@ -382,7 +382,7 @@ export function createCall(opts: CallOptions): Call {
     return { block, endTurn: outcome.endTurn };
   }
 
-  // Q6: before the first tool that touches a loan, look its status up in code and say matching lines.
+  // Before the first tool that touches a loan, look its status up in code and say matching lines.
   // Returns false when the lookup failed for a reason other than identity: the call fails closed.
   async function identifyLoan(out: Utterance[], loanId: string): Promise<boolean> {
     const res = await getLoanDetails(session, { loanId });
@@ -416,11 +416,11 @@ export function createCall(opts: CallOptions): Call {
     const call = prepared.data;
     const loanId = loanOf(call);
 
-    // SPEC §5: a tool above the session's tier is never run, whatever the model believes.
+    // A tool above the session's tier is never run, whatever the model believes.
     const requiredTier = effectiveTier(journey, name);
     if (tierFor(loanId) < requiredTier) return blocked({ kind: "auth_required", requiredTier });
 
-    // Q7: confirm only the quote whose read-back was spoken last, and only after the caller replied to it.
+    // Confirm only the quote whose read-back was spoken last, and only after the caller replied to it.
     // (Ending the turn at the read-back already forces the reply; the turn check keeps the rule true
     // even if that flow changes.)
     for (const g of confirmations.filter((c) => c.tool === name)) {

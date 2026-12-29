@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M3). Test harness: the real mock backend, in-process, behind a fetch-compatible function.
+// Test harness: the real mock backend, in-process, behind a fetch-compatible function.
 import { createApp } from "../mock-api/app.js";
 import type { ScenarioFlag } from "../mock-api/types.js";
 import { INITIAL } from "../journey/stepup.js";

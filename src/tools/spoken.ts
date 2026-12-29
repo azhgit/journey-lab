@@ -1,5 +1,5 @@
-// HUMAN-OWNED (M3), written by Claude at Andrew's request. Tests: src/tools/spoken.test.ts
-// Code-owned speech for facts the model must not format itself. SPEC §8.3.
+// Tests: src/tools/spoken.test.ts
+// Code-owned speech for facts the model must not format itself.
 
 const UNDER_20 = [
   "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",

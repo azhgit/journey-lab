@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). Response shapes of the viewer API (src/viewer/api.ts), shared with the React app in viewer/.
+// Response shapes of the viewer API (src/viewer/api.ts), shared with the React app in viewer/.
 // Type-only: the browser bundle imports nothing at run time from src/.
 
 export type Source = "sim" | "manual" | "synthetic_prod";

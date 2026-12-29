@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M8). Synthetic "production" traffic for the incident drill (SPEC §10.1, docs/incident-drill.md).
+// Synthetic "production" traffic for the incident drill (docs/incident-drill.md).
 // Runs the real runner and agent model against simulated callers with a realistic mix of intents and failure
 // flags, split between stable and candidate by src/rollout.ts. Stored as source = 'synthetic_prod'.
 // Spends tokens (~$0.10 for 60 calls), so results are cached in SQLite: rerun with --force to regenerate.

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). The viewer app. Dev: `npm run viewer:api` and `npm run viewer:dev` (proxies /api to 4020).
+// The viewer app. Dev: `npm run viewer:api` and `npm run viewer:dev` (proxies /api to 4020).
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 

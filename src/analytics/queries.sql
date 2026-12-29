@@ -1,4 +1,4 @@
--- HUMAN-OWNED (M8), written by Claude at Andrew's request. SPEC §10. Run them all: npm run queries
+-- Run them all: npm run queries
 -- Each query starts with "-- name: <id>" and takes :source ('sim', 'manual' or 'synthetic_prod').
 -- weeklyReview.ts runs these same queries by name, so the numbers in the review and here always match.
 

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M9). JSON-lines call logs, SPEC §11. Shaped so a log tool could ingest them; nothing is wired to one.
+// JSON-lines call logs. Shaped so a log tool could ingest them; nothing is wired to one.
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import pino from "pino";

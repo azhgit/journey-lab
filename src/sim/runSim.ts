@@ -1,5 +1,5 @@
-// CLAUDE-OWNED (M7). Runs one scenario: real runner + agent model, a simulated caller, the in-process mock backend
-// with the scenario's failure flags, then code checks, the judge, and a simulated CSAT. SPEC §9.
+// Runs one scenario: real runner + agent model, a simulated caller, the in-process mock backend
+// with the scenario's failure flags, then code checks, the judge, and a simulated CSAT.
 import type { CallEvent, Model, Usage } from "../journey/runner.js";
 import { createCall, type CallRecord } from "../journey/runner.js";
 import type { Journey } from "../journey/schema.js";

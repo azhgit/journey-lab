@@ -1,4 +1,4 @@
-// CLAUDE-OWNED. Runs the judge on known-bad cases (src/sim/negatives.ts) and on their unedited calls (controls).
+// Runs the judge on known-bad cases (src/sim/negatives.ts) and on their unedited calls (controls).
 // Exit 1 if the judge passes a broken case or fails a control. Re-run after any judge change.
 //   npm run judge:negatives [-- --dry-run] [--db data/journey-lab.db]
 import { parseArgs } from "node:util";

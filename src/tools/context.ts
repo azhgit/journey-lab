@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M3). The contract every tool shares. SPEC §8.2.
+// The contract every tool shares.
 import type { State as StepUpState, TransferReason } from "../journey/stepup.js";
 import type { Sleep, ToolError } from "../lib/http.js";
 import type { Result } from "../lib/result.js";

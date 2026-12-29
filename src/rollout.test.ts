@@ -2,7 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { armFor, bucket, candidatePercentFromEnv } from "./rollout.js";
 
-describe("rollout (SPEC §12)", () => {
+describe("rollout", () => {
   it("is deterministic: the same call id always gets the same bucket", () => {
     fc.assert(fc.property(fc.string(), (id) => bucket(id) === bucket(id)));
   });

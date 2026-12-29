@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Scenarios 1–9 of SPEC §9. Scenarios 10 and 11 are Andrew's, in scenarios-human.ts.
+// Scenarios 1–9. Scenarios 10 and 11 are in scenarios-human.ts.
 // Fictional callers from src/mock-api/seed.ts. Personas say only what a real caller would know.
 import type { ScenarioInput } from "./scenario.js";
 

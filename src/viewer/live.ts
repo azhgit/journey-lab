@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). Live calls for the viewer: the real runner, the in-process mock backend with failure flags,
+// Live calls for the viewer: the real runner, the in-process mock backend with failure flags,
 // and the agent model (real by default, injectable for tests). Same wiring as the CLI chat (src/cli/chat.ts), but
 // each caller turn records which tool calls ran for it, so the live trace has the exact order a stored call lacks.
 import { randomUUID } from "node:crypto";

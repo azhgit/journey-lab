@@ -1,6 +1,6 @@
-// CLAUDE-OWNED (M5). The code-owned floor for every tool. Journeys reference tools by name and may only
+// The code-owned floor for every tool. Journeys reference tools by name and may only
 // raise `minTier` above this (schema.ts rejects a lower value). The runtime registry with input schemas
-// and run functions arrives in M6 and is keyed by the same names.
+// and run functions is keyed by the same names.
 
 export const TOOL_NAMES = [
   "getLoanDetails",

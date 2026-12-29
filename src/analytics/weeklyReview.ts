@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M8). The weekly review: a ranked fix list, SPEC §10.
+// The weekly review: a ranked fix list.
 //   1. Safety and compliance failures first, whatever their count.
 //   2. Then transferred calls grouped by (version, reason, the tool failure just before), biggest group first,
 //      each with two example call ids and a transcript excerpt, so the investigation starts from evidence.

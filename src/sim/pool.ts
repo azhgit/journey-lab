@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Runs jobs with at most `limit` in flight, keeping results in job order.
+// Runs jobs with at most `limit` in flight, keeping results in job order.
 export async function pool<T, R>(items: T[], limit: number, work: (item: T, index: number) => Promise<R>): Promise<R[]> {
   const results: R[] = [];
   let next = 0;

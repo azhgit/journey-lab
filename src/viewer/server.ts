@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). Serves the viewer: the API under /api and the built React app (viewer/dist).
+// Serves the viewer: the API under /api and the built React app (viewer/dist).
 //   npm run viewer        build the app, then serve both on http://localhost:4020
 //   npm run viewer:api    API only, for `npm run viewer:dev` (Vite proxies /api here)
 // Local only: live calls use ANTHROPIC_API_KEY from .env. Never expose this server.

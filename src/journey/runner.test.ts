@@ -80,7 +80,7 @@ describe("what the model is given (Q14)", () => {
   });
 });
 
-describe("caller identity in the prompt (SPEC §5)", () => {
+describe("caller identity in the prompt", () => {
   it("tells an unverified caller's model to step up for loan questions", async () => {
     const { call, model } = setup({ phone: null, steps: [reply(text("Hello."))] });
     await call.say("Hi");
@@ -198,7 +198,7 @@ describe("payment with structural confirmation (Q7)", () => {
   });
 });
 
-describe("tier gating (SPEC §5)", () => {
+describe("tier gating", () => {
   it("does not run a Tier 1 tool for an unverified caller, and makes no backend call", async () => {
     const { call, model, backend } = setup({
       phone: null,
@@ -395,7 +395,7 @@ describe("handoff (Q8)", () => {
   });
 });
 
-describe("knowledge (SPEC §8.6)", () => {
+describe("knowledge", () => {
   it("lets a Tier 0 caller search, and hands the articles to the model", async () => {
     const { call, model } = setup({
       phone: null,
@@ -441,7 +441,7 @@ describe("ending", () => {
   });
 });
 
-describe("structured log events (SPEC §11)", () => {
+describe("structured log events", () => {
   it("logs start, each tool, guardrails, each turn and the end, all tagged with the journey version", async () => {
     const backend = createTestBackend();
     const events: CallEvent[] = [];

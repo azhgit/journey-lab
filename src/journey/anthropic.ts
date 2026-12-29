@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). Adapts the Anthropic SDK to the runner's Model port.
+// Adapts the Anthropic SDK to the runner's Model port.
 import Anthropic from "@anthropic-ai/sdk";
 import type { Model } from "./runner.js";
 

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). Which parts of an agent line are a tool's code-built text, and which are the model's words.
+// Which parts of an agent line are a tool's code-built text, and which are the model's words.
 // Matched by text: a stored call keeps its turns and its tool calls in two tables with no shared order, so the
 // tool a sentence came from is found by the sentence itself. Exact for "code owns facts": a tool's spoken
 // sentence that reaches the caller unchanged is found; a paraphrase is the model's language, and shows as such.

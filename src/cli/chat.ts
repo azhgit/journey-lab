@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). Manual chat with the real agent model against the in-process mock backend.
+// Manual chat with the real agent model against the in-process mock backend.
 //   npm run chat -- --phone +14155550101            Tier 1 as Maya (L1001)
 //   npm run chat -- --channel voice --flags timeout
 //   npm run chat                                     Tier 0: knowledge answers, or step-up by text code
@@ -45,7 +45,7 @@ const flags = values.flags
 
 const { app, store } = createApp({ apiKey: API_KEY, testRoutes: true, hangMs: 8_000 });
 const sessionId = `cli-${Date.now().toString(36)}`;
-// Staged rollout (SPEC §12): CANDIDATE_PERCENT=0 is the rollback switch.
+// Staged rollout: CANDIDATE_PERCENT=0 is the rollback switch.
 const arm = armFor(sessionId, candidatePercentFromEnv());
 const journey = parseJourney(arm === "candidate" ? makePaymentCandidate : makePayment);
 if (!journey.ok) fail(`journey is invalid: ${JSON.stringify(journey.error, null, 2)}`);

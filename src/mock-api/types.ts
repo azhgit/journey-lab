@@ -1,4 +1,4 @@
-// Domain types for the fictional Northwind Lending backend. SPEC §4.
+// Domain types for the fictional Northwind Lending backend.
 
 export type LoanStatus = "current" | "past_due" | "paid_off";
 
@@ -29,7 +29,7 @@ export type Payment = {
   createdAt: string;
 };
 
-// Failure injection, set per x-session-id. SPEC §7.3.
+// Failure injection, set per x-session-id.
 export const SCENARIO_FLAGS = [
   "payment_declined",
   "payment_declined_once",

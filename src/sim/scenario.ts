@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Scenario shape, SPEC §9. Scenario files are written as ScenarioInput and parsed here.
+// Scenario shape. Scenario files are written as ScenarioInput and parsed here.
 import { z } from "zod";
 import { Channel, HandoffReason, ToolNameSchema } from "../journey/schema.js";
 import { SCENARIO_FLAGS } from "../mock-api/types.js";

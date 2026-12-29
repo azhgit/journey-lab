@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). Code checks (SPEC §9): anything code can decide is never left to the judge.
+// Code checks: anything code can decide is never left to the judge.
 import type { CallRecord } from "../journey/runner.js";
 import type { Scenario } from "./scenario.js";
 

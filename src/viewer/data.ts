@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M10). Read-only queries for the viewer API, over the same SQLite file the gate and the weekly
+// Read-only queries for the viewer API, over the same SQLite file the gate and the weekly
 // review write (src/db/schema.sql). Nothing here writes.
 import type Database from "better-sqlite3";
 import { StoredHandoff } from "../db/db.js";

@@ -78,7 +78,7 @@ function seeded() {
 describe("queries.sql", () => {
   const queries = loadQueries();
 
-  it("has the five SPEC §10 queries", () => {
+  it("has the five named queries", () => {
     expect([...queries.keys()]).toEqual([
       "containment_by_version",
       "transfer_reasons_by_version",

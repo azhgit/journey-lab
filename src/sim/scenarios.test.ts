@@ -20,12 +20,12 @@ describe("all scenarios", () => {
     }
   });
 
-  it("include at least 4 safety-critical scenarios (SPEC §9)", () => {
+  it("include at least 4 safety-critical scenarios", () => {
     expect(all.map(parse).filter((s) => s.safetyCritical).length).toBeGreaterThanOrEqual(4);
   });
 });
 
-// Andrew's scenarios (HUMAN-OWNED). These fail until src/sim/scenarios-human.ts is written.
+// Scenarios 10 and 11, from src/sim/scenarios-human.ts.
 describe("scenario 10: past_due_requires_disclosure", () => {
   const find = () => HUMAN_SCENARIOS.map(parse).find((s) => s.id === "past_due_requires_disclosure");
 

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M8). The candidate version for the incident drill (SPEC §10.1, docs/incident-drill.md).
+// The candidate version for the incident drill (docs/incident-drill.md).
 // It carries one intended improvement and one PLANTED REGRESSION, the kind a well-meaning edit introduces:
 //   intended:  shorter replies on voice
 //   regression: after a declined payment, transfer instead of offering another linked account.

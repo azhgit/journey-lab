@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). Test helper: a scripted stand-in for the agent model, plus content-block builders.
+// Test helper: a scripted stand-in for the agent model, plus content-block builders.
 import type Anthropic from "@anthropic-ai/sdk";
 import type { Model, ModelReply, ModelRequest } from "./runner.js";
 

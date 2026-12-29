@@ -1,4 +1,4 @@
-// HUMAN-OWNED (M3), written by Claude at Andrew's request. Tests: src/tools/loans.test.ts. SPEC §5, §8.2.
+// Tests: src/tools/loans.test.ts.
 import { z } from "zod";
 import { graphqlRequest, request, type GraphQLErrorItem } from "../lib/http.js";
 import { err, ok, type Result } from "../lib/result.js";

@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M5). The make-payment journey as data. Validated by parseJourney() in src/journey/schema.ts.
+// The make-payment journey as data. Validated by parseJourney() in src/journey/schema.ts.
 // Fictional company (Northwind Lending). Verbatim texts are illustrative, NOT legal text.
 import type { JourneyInput } from "../src/journey/schema.js";
 
@@ -7,7 +7,7 @@ export const makePayment = {
   version: "1.0.2",
   goal: "Help a verified customer make a one-time payment on their own loan from a linked bank account.",
   channels: ["chat", "voice"],
-  // Shared safety rules, the step outline, and channel formatting are added by code (Q14); this is only
+  // Shared safety rules, the step outline, and channel formatting are added by code; this is only
   // the journey-specific part.
   instructions: [
     "You help Northwind Lending customers make a one-time loan payment.",
@@ -48,7 +48,7 @@ export const makePayment = {
       },
     },
     {
-      // ILLUSTRATIVE placeholder, not legal text. Spoken as soon as a past-due loan comes up (Q6).
+      // ILLUSTRATIVE placeholder, not legal text. Spoken as soon as a past-due loan comes up.
       id: "delinquent_notice",
       when: "on_loan_identified",
       condition: "loan_past_due",

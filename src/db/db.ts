@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M7). SQLite persistence for sim runs (and, in M8, synthetic production calls). SPEC §10.
+// SQLite persistence for sim runs and synthetic production calls.
 import Database from "better-sqlite3";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
@@ -168,7 +168,7 @@ export function openDb(path: string) {
   }
 
   return {
-    // The hash first stored for this journey version (Q13), or null if the version is new.
+    // The hash first stored for this journey version, or null if the version is new.
     recordedHash(journeyId: string, version: string): string | null {
       return selectHash.get(journeyId, version)?.hash ?? null;
     },
@@ -223,7 +223,7 @@ export function openDb(path: string) {
       };
     },
 
-    sql: db, // for analytics queries (M8)
+    sql: db, // for analytics queries
     close: () => db.close(),
   };
 }

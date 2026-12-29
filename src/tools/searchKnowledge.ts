@@ -1,4 +1,4 @@
-// CLAUDE-OWNED (M6). SPEC §8.6. Keyword search over knowledge/*.md. Retrieval quality is not the point;
+// Keyword search over knowledge/*.md. Retrieval quality is not the point;
 // the failure mode is: with no match the agent must say so and offer a human (knowledge_gap).
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
